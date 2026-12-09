@@ -28,7 +28,7 @@ st.subheader("Resultados dos corpos de prova (MPa)")
 st.write("Cada linha é uma betonada (2 CPs). O exemplar vale o maior dos dois.")
 base = pd.DataFrame({"CP1": [33.0, 35.0, 34.0, 36.0, 32.0, 37.0],
                      "CP2": [34.0, 34.5, 35.5, 35.0, 33.0, 36.0]})
-df = st.data_editor(base, num_rows="dynamic", use_container_width=True)
+df = st.data_editor(base, num_rows="dynamic", width="stretch")
 df = df.dropna()
 
 if st.button("Avaliar lote", type="primary"):

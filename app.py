@@ -1,4 +1,5 @@
 """Página inicial - Concreto: dosagem e controle."""
+import os
 import streamlit as st
 
 st.set_page_config(page_title="Concreto: dosagem e controle", page_icon="🧱")
@@ -19,6 +20,11 @@ repassados ao controle.
 proj = st.session_state.get("projeto")
 if proj:
     st.info(f"Projeto atual: fck = {proj['fck']:g} MPa · condição {proj['condicao']}")
-st.page_link("pages/1_Dosagem.py", label="Ir para Dosagem", icon="🧪")
-st.page_link("pages/2_Controle.py", label="Ir para Controle", icon="✅")
+for arq, rotulo, icone in [("pages/1_Dosagem.py", "Ir para Dosagem", "🧪"),
+                           ("pages/2_Controle.py", "Ir para Controle", "✅")]:
+    if os.path.exists(os.path.join(os.path.dirname(__file__), arq)):
+        st.page_link(arq, label=rotulo, icon=icone)
+    else:
+        st.error(f"Arquivo não encontrado no repositório: `{arq}`. "
+                 "Confira se a pasta `pages/` existe e se o nome é exatamente esse.")
 st.warning("Ferramenta educacional: confira normas e valores antes de uso profissional.")

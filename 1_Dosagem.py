@@ -25,7 +25,7 @@ base = pd.DataFrame({"m (agreg./cimento)": [3.5, 5.0, 6.5],
                      "a/c": [0.38, 0.50, 0.63],
                      "fc28 (MPa)": [43.5, 33.0, 24.5],
                      "ρ fresco (kg/m³, opcional)": [None, None, None]})
-df = st.data_editor(base, num_rows="dynamic", use_container_width=True)
+df = st.data_editor(base, num_rows="dynamic", width="stretch")
 
 if st.button("Calcular traço", type="primary"):
     try:
